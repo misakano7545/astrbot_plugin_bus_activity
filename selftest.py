@@ -993,6 +993,14 @@ assert not query.looks_like_ask("微信ZFB收眯 一天8OO0")
 assert not query.looks_like_ask("收8OO0")
 assert query.looks_like_ask("G02现在有车吗")            # 字母开头的线号不受影响
 assert query.looks_like_ask("佛山614A有车吗")           # 有城市名+问法的照旧
+# 「舞萌DX2027首刷喵~」：两个大写字母+四位数字像产品型号/年份，整句没公交字眼、没城市、没问法
+assert not query.looks_like_ask("舞萌DX2027首刷喵~")
+assert not query.looks_like_ask("舞萌DX2027首刷")
+assert query.answer("舞萌DX2027首刷喵~", "玉林市") == ""
+assert query.looks_like_ask("玉林DX2027")               # 写了城市照旧
+assert query.looks_like_ask("DX2027路")                 # 带「路」照旧
+assert query.looks_like_ask("查DX2027")                 # 有问法照旧
+assert query.looks_like_ask("深圳DK401")                # 三位字母号不受影响
 # 「哦，最早是玉林那个 h5 起步的啊」：h5 是网页版本，不是线号。目录里小写线名都是两位数字
 # （南宁 k10路、昆明 Cj10路），一位数字的一个都没有
 assert query._chatty_code("哦，最早是玉林那个 h5 起步的啊。")
