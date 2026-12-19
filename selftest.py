@@ -2523,6 +2523,13 @@ query.chelaile = _t.SimpleNamespace(lines=lambda cid: [], stations=lambda *a: []
 assert query._long_line("玉林市", "玉林万达定制有没有车") == "万达广场夜游定制公交专线"
 assert query._long_line("玉林市", "万达广场夜游定制公交专线") == "万达广场夜游定制公交专线"
 assert query._long_line("玉林市", "玉林9路") is None
+# 答话那条路拿的是城市键（玉林），目录要的是带「市」的 mygolbs 名——以前传错，线上答空
+_cat13b, _ci13b = query._catalog, query.cities
+query.cities = lambda: {"玉林": {"mygolbs": "玉林市", "chelaile": "440"}}
+query._catalog = lambda cn: ({"buslines": [{"lineName": "万达广场夜游定制公交专线", "to": "玉东万达广场"}]}
+                             if cn == "玉林市" else {"buslines": []})
+assert "万达广场夜游定制公交专线" in query.answer("玉林万达定制有没有车", "玉林市")
+query._catalog, query.cities = _cat13b, _ci13b
 # 「南安有哪些公交线路」只列南安自己的线，不带整城
 assert query.render_city_lines("玉林市", "万达") == "万达这边 1 条线路：\n万达广场夜游定制公交专线：玉州万达广场"
 query._catalog, query.cities, query.chelaile = _cat13, _ci13, _cl13

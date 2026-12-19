@@ -4920,7 +4920,7 @@ def answer(msg, default_city, ctx="", key=""):
                     return got
         # 「玉林万达定制有没有车」：全名「万达广场夜游定制公交专线」没人写得全，
         # 句中那段是它按字序的子序列就认（只在那条线名唯一时生效）
-        ln = _long_line(city_key, msg)
+        ln = _long_line(name, msg)
         if ln:
             got = _one(city_key, name, norm_line(ln), "", msg, src, explicit, last, key)
             if got:
