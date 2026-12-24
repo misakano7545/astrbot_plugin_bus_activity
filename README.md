@@ -126,4 +126,17 @@ python3 selftest.py --live   # 再打两家真接口
 - 两家站名写法不一致（南宁同一组站，掌上叫「民生新民路口」、车来了叫「新民东葛路口」），所以**一次查询只用一家**，不合并站表
 - 非官方接口，上游改协议只需修 `chelaile.py` 或 `query.py` 里对应的一次请求
 
-接口细节见姊妹项目 [yulin-bus-activity](https://github.com/misakano7545/yulin-bus-activity) 的 `docs/掌上公交API.md` 与 `docs/车来了API.md`。
+接口细节见姊妹项目 [yulin-bus-activity](https://github.com/misakano7545/yulin-bus-activity) 的 `docs/掌上公交API.md` 与 `docs/车来了API.md`（2026-10 基线）。
+2026-12-24 复核版：该仓 `docs/掌上公交API-v2.md`、`docs/车来了API-v2.md`，逐接口结论见
+`docs/API可用性核查与更新-2026-12-24.md`（本仓 `docs/` 也存了一份）。
+
+## 稳定性工具包 `busapi/`
+
+签名/AES 封装、超时重试退避、0.6s 限速、TTL 缓存、错误归类、JS 漂移探测、一键自检与离线单测：
+
+```bash
+python3 -m busapi.selfcheck                      # 17 项实测（约 11 秒，别调小间隔）
+python3 -m unittest discover -s busapi/tests -v  # 18 个离线单测
+```
+
+独立参考实现，尚未替换根目录 `chelaile.py` / `mygolbs.py`（`selftest.py` 的桩绑着它们内部结构），迁移清单见核查报告 §8.2。
