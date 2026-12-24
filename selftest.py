@@ -997,6 +997,12 @@ assert query.looks_like_ask("佛山614A有车吗")           # 有城市名+问�
 assert not query.looks_like_ask("舞萌DX2027首刷喵~")
 assert not query.looks_like_ask("舞萌DX2027首刷")
 assert query.answer("舞萌DX2027首刷喵~", "玉林市") == ""
+# 「一张跑5一张跑T05」：群友说车（一张跑 5 一张跑 T05），不是查站
+assert not query.looks_like_ask("一张跑5一张跑T05")
+assert query.answer("一张跑5一张跑T05", "玉林市") == ""
+assert query.looks_like_ask("玉林T05")                  # 写了城市照旧
+assert query.looks_like_ask("T05路")                    # 带「路」照旧
+assert query.looks_like_ask("T05有车吗")                # 有问法照旧
 assert query.looks_like_ask("玉林DX2027")               # 写了城市照旧
 assert query.looks_like_ask("DX2027路")                 # 带「路」照旧
 assert query.looks_like_ask("查DX2027")                 # 有问法照旧
